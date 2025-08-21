@@ -24,6 +24,55 @@ A complete overview of the core components of `aat` is provided in the [GETTING_
 - execution engine
 - backtest engine
 
+### System Diagram
+
+![High-level system diagram](docs/system_diagram.png)
+
+Generate the diagram locally with the snippet below:
+
+```python
+from PIL import Image, ImageDraw, ImageFont
+import math
+
+width, height = 800, 300
+img = Image.new('RGB', (width, height), 'white')
+draw = ImageDraw.Draw(img)
+font = ImageFont.load_default()
+
+nodes = {
+    'Strategy': (50, 100, 150, 150),
+    'Engine': (200, 100, 300, 150),
+    'Risk': (350, 50, 450, 100),
+    'Execution': (350, 150, 450, 200),
+    'Exchange': (500, 100, 600, 150),
+}
+
+for label, (x0, y0, x1, y1) in nodes.items():
+    draw.rectangle([x0, y0, x1, y1], outline='black', fill='#add8e6')
+    bbox = draw.textbbox((0,0), label, font=font)
+    w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    draw.text((x0 + (x1 - x0 - w) / 2, y0 + (y1 - y0 - h) / 2), label, fill='black', font=font)
+
+def arrow(start, end):
+    draw.line([start, end], fill='black', width=2)
+    ex, ey = end
+    angle = math.atan2(end[1]-start[1], end[0]-start[0])
+    size = 10
+    left = (ex - size*math.cos(angle - math.pi/6), ey - size*math.sin(angle - math.pi/6))
+    right = (ex - size*math.cos(angle + math.pi/6), ey - size*math.sin(angle + math.pi/6))
+    draw.polygon([end, left, right], fill='black')
+
+arrow((150,125), (200,125))
+arrow((300,125), (350,75))
+arrow((300,125), (350,175))
+arrow((450,75), (450,150))
+arrow((450,175), (500,125))
+arrow((600,125), (300,125))
+
+img.save('docs/system_diagram.png')
+```
+
+
 
 #### Trading Engine
 The trading engine initializes all exchanges and strategies, then martials data, trade requests, and trade responses between the strategy, risk, execution, and exchange objects, while keeping track of high-level statistics on the system
