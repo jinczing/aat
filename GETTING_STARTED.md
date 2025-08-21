@@ -8,6 +8,13 @@
 - execution engine
 - backtest engine
 
+### System Diagram
+
+![High-level system diagram](docs/system_diagram.png)
+
+See [README](README.md) for the script used to regenerate this image.
+
+
 
 ### Trading Engine
 The trading engine initializes all exchanges and strategies, then martials data, trade requests, and trade responses between the strategy, risk, execution, and exchange objects, while keeping track of high-level statistics on the system
